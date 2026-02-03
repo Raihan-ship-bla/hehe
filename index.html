@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Trap</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 90%;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #b00020;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: clamp(1rem, 3.5vw, 1.4rem);
+      color: #4a000a;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #e63946;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background: #444;
+      color: white;
+      position: fixed; /* THE IMPORTANT FIX */
+      z-index: 10;
+    }
+
+    #message {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 15px;
+      color: #b00020;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 2rem;
+      pointer-events: none;
+      animation: floatRandom linear forwards;
+    }
+
+    @keyframes floatRandom {
+      from {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+      to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Will you be my Valentine?</h1>
+    <p>Think carefully. One option is brave. The other is allergic to clicks.</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+    </div>
+
+    <div id="message">
+      Bishmita💢<br><br>
+
+      I’ve kept this to myself for a while, but I can’t anymore. You make every day brighter, every laugh louder, and every moment better just by being you. I can’t imagine not telling you this, so here it is.<br><br>
+
+      Will you be my Valentine? And more than that, would you let me be the one who’s always there for you, who makes you smile, and who stands by you no matter what?<br><br>
+
+      Bishmita, I love you. I never realized what love felt like until I found you 🥹
+    </div>
+  </div>
+
+  <button id="noBtn">No</button>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    function moveNoButton() {
+      const padding = 30;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX + padding;
+      const y = Math.random() * maxY + padding;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener("click", moveNoButton);
+
+    moveNoButton();
+
+    const beforeEmojis = ["🥰","😘","😋","😊","🥹","😽","😻","🫂"];
+    const afterEmojis = ["😍","🎆","🥳"];
+    let currentEmojis = beforeEmojis;
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      currentEmojis = afterEmojis;
+    });
+
+    function createFloatingEmoji() {
+      const span = document.createElement("span");
+      span.className = "floating";
+      span.innerText = currentEmojis[Math.floor(Math.random() * currentEmojis.length)];
+
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.top = Math.random() * 100 + "vh";
+
+      span.style.setProperty("--x", (Math.random() * 200 - 100) + "vw");
+      span.style.setProperty("--y", (Math.random() * -200 - 50) + "vh");
+
+      span.style.animationDuration = 5 + Math.random() * 4 + "s";
+
+      document.body.appendChild(span);
+      setTimeout(() => span.remove(), 9000);
+    }
+
+    setInterval(createFloatingEmoji, 300);
+  </script>
+
+</body>
+</html>
